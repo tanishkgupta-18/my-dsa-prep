@@ -37,3 +37,22 @@ public:
     }
 };
 ```
+
+
+```py
+class Solution:
+    def checkSubarraySum(self, nums: list[int], k: int) -> bool:
+        remainder_idx = {0:-1}
+
+        curr_mod = 0
+        for i, num in enumerate(nums):
+            curr_mod = (curr_mod + num) % k
+        
+            if curr_mod in remainder_idx:
+                if i - remainder_idx[curr_mod] >= 2:
+                    return True
+            else:
+                remainder_idx[curr_mod] = i
+
+        return False
+```
