@@ -29,3 +29,21 @@ public:
     }
 };
 ```
+
+```py
+from collections import deque
+
+def isValid(s: str) -> bool:
+    pairs = {")": "(", "]": "[", "}": "{"}
+    stack = deque()
+
+    for char in s:
+        if char in pairs:
+            if not stack or stack[-1] != pairs[char]:
+                return False
+            stack.pop()
+        else:
+            stack.append(char)
+
+    return not stack
+```
